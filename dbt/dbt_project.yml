@@ -1,0 +1,17 @@
+name: price_paid
+version: "1.0.0"
+profile: price_paid
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  price_paid:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

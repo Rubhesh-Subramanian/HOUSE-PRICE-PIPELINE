@@ -1,0 +1,27 @@
+[project]
+name = "house-price-pipeline"
+version = "1.0.0"
+description = "Incremental HM Land Registry Price Paid pipeline: DuckDB, dbt, data-quality checks, Airflow"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.4",
+    "dbt-duckdb>=1.8",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.16.9"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120

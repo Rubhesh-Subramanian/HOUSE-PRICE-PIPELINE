@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_price_paid
+    description: Cleaned residential market sales in England and Wales
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: price
+        tests: [not_null]
+      - name: transfer_date
+        tests: [not_null]
+      - name: property_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Detached', 'Semi-detached', 'Terraced', 'Flat/maisonette']
+      - name: district
+        tests: [not_null]

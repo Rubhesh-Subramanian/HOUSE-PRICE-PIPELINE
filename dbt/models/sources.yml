@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: land_registry
+    schema: main
+    tables:
+      - name: raw_price_paid
+        description: Price Paid rows merged by pipeline/ingest.py (A/C/D record statuses already applied)

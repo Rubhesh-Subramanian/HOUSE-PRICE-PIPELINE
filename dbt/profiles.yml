@@ -1,0 +1,7 @@
+price_paid:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', '../warehouse/price_paid.duckdb') }}"
+      threads: 4

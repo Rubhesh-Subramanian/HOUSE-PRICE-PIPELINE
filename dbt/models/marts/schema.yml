@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: district_monthly_prices
+    description: Median price and volume by district, month and property type
+    columns:
+      - name: sales
+        tests: [not_null]
+      - name: median_price
+        tests: [not_null]
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [district, transfer_month, property_type]
+
+  - name: district_annual_change
+    description: Year-on-year change in median price per district
+    columns:
+      - name: pct_change
+        tests: [not_null]
